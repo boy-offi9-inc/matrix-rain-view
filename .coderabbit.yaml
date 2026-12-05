@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Blunt, technical, verdict-first. Single-purpose animation view — delta-time correctness and low-end device performance are the priorities."
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  path_filters:
+    - "!**/build/**"
+    - "!**/.gradle/**"
+  path_instructions:
+    - path: "matrixrainview/src/main/java/**/MatrixRainView.kt"
+      instructions: >-
+        Delta-time animation: frame-rate independence is a core guarantee
+        (60 Hz vs 120 Hz) — flag any per-frame mutation not scaled by elapsed
+        time. Slot reuse must reset eased state. Skip frames with no layout.
+        Runtime-configurable properties must trigger repaint when changed
+        while paused. minSdk 21.
+    - path: "matrixrainview/src/main/java/**/compose/MatrixRain.kt"
+      instructions: >-
+        Compose wrapper must stay thin over the shared renderer so View and
+        Compose behave identically (paused parameter included).
+    - path: "**/build.gradle.kts"
+      instructions: >-
+        Dependency changes are scrutinized: this library is zero-dependency
+        by design (no androidx.core, no image libs). Flag any new
+        implementation dependency; test-only deps are fine.
+    - path: "README.md"
+      instructions: >-
+        Property tables must match the actual configurable properties.
+        The CI auto-tag + auto-release AAR flow must not be described as
+        manual.
+chat:
+  auto_reply: true
